@@ -1,0 +1,4 @@
+Metric,Value,Model,Test Accuracy,Test Loss
+Test Accuracy,79.55,,,
+Test Loss,0.4742,,,
+,,MobileNetV2,90.65,0.2193

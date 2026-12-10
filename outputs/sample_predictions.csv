@@ -1,0 +1,3 @@
+Actual,Predicted,Confidence
+Organic,Organic,99.9
+Recyclable,Organic,82.5
