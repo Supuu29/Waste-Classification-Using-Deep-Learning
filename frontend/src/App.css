@@ -187,3 +187,21 @@ button:disabled {
     padding: 15px;
   }
 }
+.error-message {
+  width: 100%;
+  padding: 12px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.preview-container button {
+  background: #dc2626;
+}
+
+.preview-container button:hover {
+  background: #b91c1c;
+}

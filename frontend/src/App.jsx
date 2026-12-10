@@ -9,18 +9,26 @@ function App() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState([]);
+  const [error, setError] = useState("");
 
   const handleImage = (file) => {
     if (!file) return;
 
+    setError("");
+    setResult(null);
+
     if (!file.type.startsWith("image/")) {
-      alert("Please select an image file.");
+      setError("Please select a valid image file.");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Image size must be less than 5 MB.");
       return;
     }
 
     setImage(file);
     setPreview(URL.createObjectURL(file));
-    setResult(null);
   };
 
   const handleDrop = (e) => {
@@ -31,7 +39,7 @@ function App() {
   const fetchHistory = async () => {
     try {
       const response = await getPredictionHistory();
-      setHistory(response.data.history);
+      setHistory(response.data.history || []);
     } catch (error) {
       console.error("Failed to fetch prediction history:", error);
     }
@@ -43,7 +51,7 @@ function App() {
 
   const handlePredict = async () => {
     if (!image) {
-      alert("Please upload an image first.");
+      setError("Please upload an image first.");
       return;
     }
 
@@ -52,17 +60,27 @@ function App() {
 
     try {
       setLoading(true);
+      setError("");
 
       const response = await predictWaste(formData);
       setResult(response.data);
 
       await fetchHistory();
-
     } catch (error) {
-      alert("Prediction failed. Please try again.");
+      setError(
+        error.response?.data?.error ||
+        "Prediction failed. Please check the backend server."
+      );
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleRemoveImage = () => {
+    setImage(null);
+    setPreview(null);
+    setResult(null);
+    setError("");
   };
 
   return (
@@ -91,11 +109,20 @@ function App() {
           />
         </label>
 
+        <p>Maximum image size: 5 MB</p>
+
         {preview && (
           <div className="preview-container">
             <img src={preview} alt="Waste preview" />
             <p>{image.name}</p>
+            <button type="button" onClick={handleRemoveImage}>
+              Remove Image
+            </button>
           </div>
+        )}
+
+        {error && (
+          <p className="error-message">{error}</p>
         )}
 
         <button onClick={handlePredict} disabled={loading}>
@@ -138,7 +165,9 @@ function App() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="4">No prediction history found.</td>
+                  <td colSpan="4">
+                    No prediction history found.
+                  </td>
                 </tr>
               )}
             </tbody>
