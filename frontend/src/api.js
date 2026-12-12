@@ -1,17 +1,18 @@
+
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "http://127.0.0.1:5000"
+  baseURL: "http://127.0.0.1:5000",
 });
 
 export const predictWaste = (formData) => {
-    return API.post("/predict", formData, {
-        headers: {
-            "Content-Type": "multipart/form-data"
-        }
-    });
+  return API.post("/predict", formData);
 };
+
 export const getPredictionHistory = () => {
-    return API.get("/history");
+  return API.get("/history");
 };
-export default API;
+
+export const getAnalytics = () => {
+  return API.get("/analytics");
+};

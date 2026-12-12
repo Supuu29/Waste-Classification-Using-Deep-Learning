@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { predictWaste, getPredictionHistory } from "./api";
+import Analytics from "./Analytics";
 import "./App.css";
 
 function App() {
@@ -156,7 +157,7 @@ function App() {
             <tbody>
               {history.length > 0 ? (
                 history.map((item, index) => (
-                  <tr key={index}>
+                  <tr key={item["Prediction ID"] || index}>
                     <td>{item["Image Name"]}</td>
                     <td>{item.Prediction}</td>
                     <td>{item.Confidence}%</td>
@@ -174,6 +175,9 @@ function App() {
           </table>
         </div>
       </div>
+
+      <Analytics />
+
     </div>
   );
 }

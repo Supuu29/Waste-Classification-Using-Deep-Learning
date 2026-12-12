@@ -135,6 +135,9 @@ button:disabled {
     padding: 25px 15px;
   }
 }
+
+/* Prediction History */
+
 .history-section {
   width: 100%;
   max-width: 1000px;
@@ -187,6 +190,9 @@ button:disabled {
     padding: 15px;
   }
 }
+
+/* Error Message */
+
 .error-message {
   width: 100%;
   padding: 12px;
@@ -198,10 +204,102 @@ button:disabled {
   text-align: center;
 }
 
+/* Remove Image Button */
+
 .preview-container button {
   background: #dc2626;
 }
 
 .preview-container button:hover {
   background: #b91c1c;
+}
+
+/* Analytics Dashboard */
+
+.analytics-section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px #14532d15;
+}
+
+.analytics-section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #166534;
+}
+
+.analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.analytics-card {
+  padding: 22px;
+  background: #f0fdf4;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #bbf7d0;
+}
+
+.analytics-card h3 {
+  font-size: 16px;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+.analytics-card p {
+  font-size: 26px;
+  font-weight: bold;
+  color: #15803d;
+  margin: 0;
+}
+
+.analytics-chart {
+  width: 100%;
+  margin: 25px 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dcfce7;
+  border-radius: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.analytics-chart h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #166534;
+}
+
+@media (max-width: 600px) {
+  .analytics-section {
+    padding: 12px;
+  }
+
+  .analytics-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .analytics-card {
+    padding: 15px 8px;
+  }
+
+  .analytics-card h3 {
+    font-size: 13px;
+  }
+
+  .analytics-card p {
+    font-size: 21px;
+  }
+
+  .analytics-chart {
+    padding: 10px;
+  }
 }
